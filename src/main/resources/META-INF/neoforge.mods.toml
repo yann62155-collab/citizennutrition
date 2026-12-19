@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "citizennutrition"
+version = "1.0.0"
+displayName = "Citizen Nutrition"
+logoFile = "logo.png"
+authors = "Citizen"
+description = '''
+Alimentation du serveur Citizen : protéines (viandes, poissons), nutriments (fruits, légumes) et soif.
+Une carence donne la nausée, la déshydratation coûte un cœur toutes les 10 minutes.
+'''
+
+[[dependencies.citizennutrition]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.215]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizennutrition]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizennutrition]]
+modId = "citizennourriture"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
