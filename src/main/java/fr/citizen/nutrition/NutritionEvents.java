@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -24,9 +25,10 @@ public final class NutritionEvents {
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
-        if (sp.tickCount % 20 != 0) return; // une fois par seconde
         NutritionConfig.Data c = NutritionConfig.get();
         NutritionData d = sp.getData(CitizenNutrition.NUTRITION);
+        if (c.actif && c.remplacerFaimMinecraft) lockVanillaHunger(sp, d, c);
+        if (sp.tickCount % 20 != 0) return; // une fois par seconde
 
         boolean exempt = !c.actif || sp.isCreative() || sp.isSpectator() || !sp.isAlive();
         if (!exempt) {
@@ -80,6 +82,18 @@ public final class NutritionEvents {
         }
 
         sync(sp, d, c);
+    }
+
+    /**
+     * Faim de Minecraft figée : 19 (on peut manger, la vie remonte doucement) quand le corps est bien nourri,
+     * 17 (plus de régénération, le sprint reste possible) en carence ou à sec. Jamais de saturation.
+     */
+    private static void lockVanillaHunger(ServerPlayer sp, NutritionData d, NutritionConfig.Data c) {
+        boolean healthy = d.hydration > 0f && d.protein >= c.seuilCarence && d.nutrients >= c.seuilCarence;
+        FoodData food = sp.getFoodData();
+        int target = healthy ? 19 : 17;
+        if (food.getFoodLevel() != target) food.setFoodLevel(target);
+        if (food.getSaturationLevel() != 0f) food.setSaturation(0f);
     }
 
     private static void hurt(ServerPlayer sp, NutritionConfig.Data c) {

@@ -12,11 +12,12 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-/** Petit cadre médiéval à droite de la barre d'objets : protéines, nutriments, hydratation. */
+/** Petit cadre médiéval à côté de la jauge de poids : protéines, nutriments, hydratation. */
 @EventBusSubscriber(modid = CitizenNutrition.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class NutritionHud {
     private static final int BAR_W = 44;
@@ -27,6 +28,8 @@ public final class NutritionHud {
     private static final int COLOR_NUTRIENTS = 0xFF5FA83A;
     private static final int COLOR_HYDRATION = 0xFF3C8DD6;
     private static final int COLOR_ALERT = 0xFFFF4040;
+
+    private static final boolean REALISME = ModList.get().isLoaded("citizenrealisme");
 
     private static ItemStack meat;
     private static ItemStack fruit;
@@ -50,8 +53,10 @@ public final class NutritionHud {
 
         int w = BAR_W + 16;
         int h = 26;
-        int x = Math.min(g.guiWidth() / 2 + 91 + 28, g.guiWidth() - w - 2); // laisse la place à l'indicateur d'attaque
-        int y = g.guiHeight() - h - 1;
+        // À droite de la jauge de poids de Citizen Réalisme (qui commence à centre + 96)
+        int offset = REALISME ? 96 + 66 : 96;
+        int x = Math.min(g.guiWidth() / 2 + offset, g.guiWidth() - w - 2);
+        int y = g.guiHeight() - h - 2;
 
         g.fill(x, y, x + w, y + h, COLOR_BG);
         g.renderOutline(x, y, w, h, COLOR_BORDER);

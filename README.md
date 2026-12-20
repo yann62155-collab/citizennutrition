@@ -6,12 +6,18 @@ Alimentation réaliste pour le serveur Citizen — NeoForge 21.1.215 / Minecraft
 
 | Jauge | Se remplit avec | Se vide (par défaut) |
 |---|---|---|
-| **Protéines** | viande, poulet, poisson, œufs, lait | ~1 h 40 de jeu |
-| **Nutriments** | fruits (beaucoup), légumes (un peu), jus | ~2 h de jeu |
-| **Hydratation** | fiole d'eau, jus, bière et toute boisson des autres mods | ~1 h de jeu, plus vite en courant, au chaud, dans le Nether |
+| **Protéines** | viande, poulet, poisson, œufs, lait | ~50 min de jeu |
+| **Nutriments** | fruits (beaucoup), légumes (un peu), jus | ~1 h de jeu |
+| **Hydratation** | fiole d'eau, jus, bière et toute boisson des autres mods | ~33 min de jeu, plus vite en courant, au chaud, dans le Nether |
 
 Les plats complets (burger, ragoût, soupe, sauté…) donnent un peu de tout.
 Les plats de la taverne (Citizen Nourriture) ont leurs propres valeurs.
+
+## Faim de Minecraft remplacée
+
+La barre de faim de Minecraft ne sert plus : seules les trois jauges comptent.
+Quand le joueur est bien nourri et hydraté, sa vie remonte doucement. En carence ou assoiffé, elle ne remonte plus.
+(`remplacerFaimMinecraft: false` dans la config pour revenir à la faim normale.)
 
 ## Conséquences
 
@@ -22,7 +28,7 @@ Les plats de la taverne (Citizen Nourriture) ont leurs propres valeurs.
 
 ## Affichage
 
-- **PC (avec le mod)** : petit cadre à droite de la barre d'objets avec les trois jauges (elles clignotent quand elles sont basses), et ce qu'apporte chaque aliment dans son infobulle.
+- **PC (avec le mod)** : petit cadre à côté de la jauge de poids (Citizen Réalisme) avec les trois jauges (elles clignotent quand elles sont basses), et ce qu'apporte chaque aliment dans son infobulle.
 - **Console / sans le mod** : rappel dans la barre d'action quand une jauge est basse, gains affichés après chaque repas, et `/nutrition` pour voir ses jauges.
 
 ## Commandes

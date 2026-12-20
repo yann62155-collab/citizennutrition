@@ -2,6 +2,8 @@ package fr.citizen.nutrition;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.Reader;
@@ -40,10 +42,22 @@ public final class NutritionConfig {
         // --- Jauges (0 à 100) ---
         /** Valeur des trois jauges à la première connexion et après une mort. */
         public float valeurDepart = 70f;
-        /** Points perdus par minute de jeu. 100 / 1.7 = environ 1 h avant d'être à sec. */
-        public float soifParMinute = 1.7f;
-        public float proteinesParMinute = 1.0f;
-        public float nutrimentsParMinute = 0.8f;
+        /** Version du fichier (sert à mettre à jour les anciennes valeurs). */
+        public int versionConfig = VERSION;
+
+        /** Points perdus par minute de jeu. 100 / 3 = environ 33 min avant d'être à sec. */
+        public float soifParMinute = 3.0f;
+        /** 100 / 2 = 50 min. */
+        public float proteinesParMinute = 2.0f;
+        /** 100 / 1.6 = environ 1 h. */
+        public float nutrimentsParMinute = 1.6f;
+
+        // --- Faim de Minecraft ---
+        /**
+         * Remplace la faim de Minecraft : la barre de faim reste fixe, seules les jauges Citizen comptent.
+         * Le joueur ne régénère sa vie que s'il n'est ni en carence ni assoiffé.
+         */
+        public boolean remplacerFaimMinecraft = true;
 
         // --- Ce qui donne plus soif ---
         public float multiplicateurCourse = 2.0f;
@@ -152,6 +166,8 @@ public final class NutritionConfig {
         return m;
     }
 
+    public static final int VERSION = 2;
+
     private static volatile Data data = new Data();
 
     public static Data get() {
@@ -169,8 +185,18 @@ public final class NutritionConfig {
         try {
             if (Files.exists(f)) {
                 try (Reader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
-                    Data d = GSON.fromJson(r, Data.class);
+                    JsonObject json = JsonParser.parseReader(r).getAsJsonObject();
+                    int version = json.has("versionConfig") ? json.get("versionConfig").getAsInt() : 1;
+                    Data d = GSON.fromJson(json, Data.class);
                     if (d != null) {
+                        if (version < 2) {
+                            // Version 2 : consommation plus rapide
+                            Data def = new Data();
+                            d.soifParMinute = def.soifParMinute;
+                            d.proteinesParMinute = def.proteinesParMinute;
+                            d.nutrimentsParMinute = def.nutrimentsParMinute;
+                        }
+                        d.versionConfig = VERSION;
                         Data def = new Data();
                         if (d.aliments == null) d.aliments = def.aliments;
                         if (d.motsViande == null) d.motsViande = def.motsViande;
