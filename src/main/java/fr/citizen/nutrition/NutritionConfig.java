@@ -45,12 +45,12 @@ public final class NutritionConfig {
         /** Version du fichier (sert à mettre à jour les anciennes valeurs). */
         public int versionConfig = VERSION;
 
-        /** Points perdus par minute de jeu. 100 / 3 = environ 33 min avant d'être à sec. */
-        public float soifParMinute = 3.0f;
-        /** 100 / 2 = 50 min. */
-        public float proteinesParMinute = 2.0f;
-        /** 100 / 1.6 = environ 1 h. */
-        public float nutrimentsParMinute = 1.6f;
+        /** Points perdus par minute de jeu. 100 / 2 = 50 min avant d'être à sec. */
+        public float soifParMinute = 2.0f;
+        /** 100 / 1.3 = environ 1 h 15. */
+        public float proteinesParMinute = 1.3f;
+        /** 100 / 1.0 = 1 h 40. */
+        public float nutrimentsParMinute = 1.0f;
 
         // --- Faim de Minecraft ---
         /**
@@ -85,6 +85,25 @@ public final class NutritionConfig {
         public int dureeNauseeSecondes = 12;
         /** Si true, une carence fait aussi perdre des cœurs comme la soif. */
         public boolean carencePerdCoeurs = false;
+
+        // --- Eau croupie (gourde remplie dans une source, fiole d'eau) ---
+        /** Chance (0 à 1) d'avoir la nausée en buvant de l'eau non purifiée. */
+        public float chanceNauseeEauCroupie = 0.35f;
+        public int dureeNauseeEauSecondes = 10;
+        /** Les fioles d'eau de Minecraft comptent aussi comme de l'eau croupie. */
+        public boolean fioleEauCroupie = true;
+
+        // --- Fabrication de la gourde ---
+        /** Métiers de Citizen Métiers autorisés à fabriquer la gourde. */
+        public List<String> metiersGourde = new ArrayList<>(List.of("taverne", "menuisier"));
+        /** Emblèmes d'entreprise (Citizen Economy) autorisés si Citizen Métiers est absent. */
+        public List<String> emblemesGourde = new ArrayList<>(List.of("TAV", "MEN"));
+        /** Mots reconnus dans le secteur / le nom d'une entreprise sans emblème. */
+        public List<String> motsClesGourde = new ArrayList<>(List.of("taverne", "auberge", "menuiserie", "menuisier"));
+        /** Les OP (niveau 2) peuvent fabriquer la gourde sans métier. */
+        public boolean adminsPassent = true;
+        /** Si Citizen Economy est absent : true = personne ne fabrique, false = tout le monde fabrique. */
+        public boolean bloquerSansEconomie = false;
 
         // --- Messages ---
         public boolean messagesAlertes = true;
@@ -146,6 +165,8 @@ public final class NutritionConfig {
 
     private static Map<String, Valeurs> defaultsAliments() {
         Map<String, Valeurs> m = new LinkedHashMap<>();
+        m.put("citizennutrition:gourde_eau_pure", new Valeurs(0f, 0f, 25f));
+        m.put("citizennutrition:gourde_eau_croupie", new Valeurs(0f, 0f, 20f));
         m.put("citizennourriture:burger_dragonnier", new Valeurs(40f, 20f, 0f));
         m.put("citizennourriture:filet_de_saumon", new Valeurs(40f, 25f, 0f));
         m.put("citizennourriture:saute_de_poulet", new Valeurs(40f, 15f, 0f));
@@ -166,7 +187,7 @@ public final class NutritionConfig {
         return m;
     }
 
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     private static volatile Data data = new Data();
 
@@ -196,6 +217,21 @@ public final class NutritionConfig {
                             d.proteinesParMinute = def.proteinesParMinute;
                             d.nutrimentsParMinute = def.nutrimentsParMinute;
                         }
+                        if (version < 3) {
+                            // Version 3 : consommation un peu plus lente, gourdes
+                            Data def = new Data();
+                            d.soifParMinute = def.soifParMinute;
+                            d.proteinesParMinute = def.proteinesParMinute;
+                            d.nutrimentsParMinute = def.nutrimentsParMinute;
+                            if (d.aliments != null) {
+                                d.aliments.putIfAbsent("citizennutrition:gourde_eau_pure", def.aliments.get("citizennutrition:gourde_eau_pure"));
+                                d.aliments.putIfAbsent("citizennutrition:gourde_eau_croupie", def.aliments.get("citizennutrition:gourde_eau_croupie"));
+                            }
+                        }
+                        Data defs = new Data();
+                        if (d.metiersGourde == null) d.metiersGourde = defs.metiersGourde;
+                        if (d.emblemesGourde == null) d.emblemesGourde = defs.emblemesGourde;
+                        if (d.motsClesGourde == null) d.motsClesGourde = defs.motsClesGourde;
                         d.versionConfig = VERSION;
                         Data def = new Data();
                         if (d.aliments == null) d.aliments = def.aliments;
@@ -220,6 +256,7 @@ public final class NutritionConfig {
             CitizenNutrition.LOGGER.error("Citizen Nutrition : lecture de {} impossible, valeurs précédentes conservées", f, e);
         }
         FoodRules.clearCache();
+        GourdeJobs.clearAll();
         return ok;
     }
 

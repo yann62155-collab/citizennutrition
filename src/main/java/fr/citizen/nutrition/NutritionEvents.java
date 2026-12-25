@@ -189,6 +189,13 @@ public final class NutritionEvents {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
         NutritionConfig.Data c = NutritionConfig.get();
         if (!c.actif) return;
+        if (FoodRules.isImpureWater(e.getItem()) && sp.getRandom().nextFloat() < c.chanceNauseeEauCroupie) {
+            sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, c.dureeNauseeEauSecondes * 20, 0, false, true, true));
+            if (c.messagesAlertes) {
+                sp.sendSystemMessage(msg("Cette eau n'était pas propre… fais-la bouillir sur un feu de camp.",
+                        ChatFormatting.DARK_GREEN));
+            }
+        }
         FoodRules.Gain g = FoodRules.gainFor(e.getItem(), sp);
         if (g.isEmpty()) return;
         NutritionData d = sp.getData(CitizenNutrition.NUTRITION);

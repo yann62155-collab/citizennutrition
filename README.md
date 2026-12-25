@@ -6,12 +6,20 @@ Alimentation réaliste pour le serveur Citizen — NeoForge 21.1.215 / Minecraft
 
 | Jauge | Se remplit avec | Se vide (par défaut) |
 |---|---|---|
-| **Protéines** | viande, poulet, poisson, œufs, lait | ~50 min de jeu |
-| **Nutriments** | fruits (beaucoup), légumes (un peu), jus | ~1 h de jeu |
-| **Hydratation** | fiole d'eau, jus, bière et toute boisson des autres mods | ~33 min de jeu, plus vite en courant, au chaud, dans le Nether |
+| **Protéines** | viande, poulet, poisson, œufs, lait | ~1 h 15 de jeu |
+| **Nutriments** | fruits (beaucoup), légumes (un peu), jus | ~1 h 40 de jeu |
+| **Hydratation** | fiole d'eau, jus, bière et toute boisson des autres mods | ~50 min de jeu, plus vite en courant, au chaud, dans le Nether |
 
 Les plats complets (burger, ragoût, soupe, sauté…) donnent un peu de tout.
 Les plats de la taverne (Citizen Nourriture) ont leurs propres valeurs.
+
+## Gourdes et eau croupie
+
+- **Gourde vide** : fabriquée uniquement par la **Taverne** et la **Menuiserie** (ficelle + 3 cuirs). Les OP peuvent toujours la fabriquer.
+- Clic droit sur une source d'eau : elle se remplit d'**eau croupie** (5 gorgées, la barre d'usure montre ce qu'il reste).
+- L'eau croupie hydrate mais donne **1 chance sur 3 d'avoir la nausée**. Les fioles d'eau de Minecraft aussi.
+- Pose la gourde sur un **feu de camp** (normal ou des âmes) : 30 secondes plus tard elle ressort en **eau pure**, avec le même nombre de gorgées.
+- Une gourde vide redevient réutilisable.
 
 ## Faim de Minecraft remplacée
 

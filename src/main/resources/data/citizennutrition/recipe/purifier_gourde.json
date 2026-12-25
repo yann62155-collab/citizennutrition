@@ -1,0 +1,8 @@
+{
+  "type": "citizennutrition:purification",
+  "category": "misc",
+  "ingredient": { "item": "citizennutrition:gourde_eau_croupie" },
+  "result": { "id": "citizennutrition:gourde_eau_pure" },
+  "experience": 0.1,
+  "cookingtime": 600
+}

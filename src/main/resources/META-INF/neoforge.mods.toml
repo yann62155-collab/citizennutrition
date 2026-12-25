@@ -4,14 +4,18 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "citizennutrition"
-version = "1.1.0"
+version = "1.2.0"
 displayName = "Citizen Nutrition"
 logoFile = "logo.png"
 authors = "Citizen"
 description = '''
 Alimentation du serveur Citizen : protéines (viandes, poissons), nutriments (fruits, légumes) et soif.
 Une carence donne la nausée, la déshydratation coûte un cœur toutes les 10 minutes.
+Gourdes à remplir et à purifier sur un feu de camp.
 '''
+
+[[mixins]]
+config = "citizennutrition.mixins.json"
 
 [[dependencies.citizennutrition]]
 modId = "neoforge"

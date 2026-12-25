@@ -111,6 +111,12 @@ public final class FoodRules {
         return new Gain(cap(p), cap(n), cap(h));
     }
 
+    /** Eau non purifiée : gourde d'eau croupie, ou fiole d'eau si la config le dit. */
+    public static boolean isImpureWater(ItemStack stack) {
+        if (stack.is(NutritionItems.GOURDE_CROUPIE.get())) return true;
+        return NutritionConfig.get().fioleEauCroupie && isWater(stack);
+    }
+
     private static boolean isWater(ItemStack stack) {
         if (!stack.is(Items.POTION)) return false;
         PotionContents pc = stack.get(DataComponents.POTION_CONTENTS);

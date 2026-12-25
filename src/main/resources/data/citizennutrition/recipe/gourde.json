@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "F": { "item": "minecraft:string" },
+    "C": { "item": "minecraft:leather" }
+  },
+  "result": { "id": "citizennutrition:gourde", "count": 1 }
+}
